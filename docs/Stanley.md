@@ -1,33 +1,33 @@
-Stanley – Programista UI 🎮
+# Stanley – interfejs graficzny
 
-Rola: Projektowanie i implementacja interfejsu użytkownika.
+## Zakres obowiązków
 
-Etap 1 – Menu główne
-Zaprojektowanie głównego ekranu gry.
-Wyświetlanie aktualnej ilości trawki.
-Wyświetlanie zarobków za kliknięcie.
-Obsługa interakcji z piłką.
-Przygotowanie menu nawigacyjnego.
-Etap 2 – Ekrany gry
-Ekran sklepu z paczkami.
-Ekran otwierania paczek.
-Prezentacja wylosowanego piłkarza.
-Ekran kolekcji zawodników.
-Ekran aktywnych COMBO.
-Ekran ulepszeń.
-Ekran osiągnięć.
-Ekran statystyk.
-Etap 3 – Integracja
-Podłączenie UI do mechanik Jakuba.
-Wyświetlanie aktualnych danych gracza.
-Obsługa komunikatów o zakupach.
-Obsługa komunikatów o wylosowanych piłkarzach.
-Obsługa błędnych wyborów użytkownika.
-Etap 4 – Finalizacja
-Poprawa wyglądu interfejsu.
-Ujednolicenie formatowania.
-Testowanie wszystkich ekranów.
-Poprawienie błędów UI.
-Przygotowanie zrzutów ekranu do sprawozdania.
+Odpowiedzialność za wygląd gry, przygotowanie interfejsu graficznego oraz obsługę interakcji użytkownika.
 
-Główna odpowiedzialność: cały interfejs użytkownika i komunikacja gracza z mechanikami gry.
+## Zadania do wykonania
+
+- Konfiguracja biblioteki graficznej SFML.
+- Przygotowanie głównego okna gry.
+- Zaprojektowanie wyglądu interfejsu.
+- Przygotowanie grafik, tła oraz przycisków.
+- Wyświetlanie piłki i obsługa kliknięć.
+- Wyświetlanie aktualnej ilości trawy.
+- Przygotowanie interfejsu sklepu z paczkami.
+- Przygotowanie ekranu otwierania paczek.
+- Zaprojektowanie wyglądu kart piłkarzy.
+- Przygotowanie ekranu kolekcji kart.
+- Wyświetlanie postępu rozgrywki.
+- Przygotowanie ekranu zwycięstwa.
+- Dodanie animacji i efektów wizualnych.
+- Integracja interfejsu z mechaniką gry.
+- Testowanie interfejsu oraz poprawianie błędów.
+
+## Planowane pliki
+
+- `src/UI.cpp`
+- `include/UI.h`
+- `assets/`
+
+## Branch
+
+`feature/ui`
