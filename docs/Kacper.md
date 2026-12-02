@@ -23,7 +23,7 @@ Odpowiedzialność za mechanikę rozgrywki, działanie poszczególnych funkcji o
 
 - `src/Game.cpp`
 - `src/Card.cpp`
-- `include/Game.h`
+- `../include/Game.hpp`
 - `include/Card.h`
 
 ## Branch

@@ -1,7 +1,10 @@
-#include <iostream>
+#include "Game.hpp" // Dołącza klasę Game.
 
-int main()
-{
-    std::cout << "Football Clicker\n";
-    return 0;
+int main() { // Główna funkcja programu – od niej zaczyna się wykonywanie.
+
+    Game game; // Tworzy obiekt gry.
+
+    game.run(); // Uruchamia pętlę gry.
+
+    return 0; // Informuje system, że program zakończył się poprawnie.
 }
