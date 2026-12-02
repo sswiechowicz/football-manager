@@ -1,0 +1,25 @@
+# CLion
+.idea/
+
+# Pliki kompilacji
+cmake-build-*/
+build/
+CMakeFiles/
+CMakeCache.txt
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+*.exe
+
+# Pliki binarne
+*.o
+*.obj
+
+# Lokalny zapis gry
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
