@@ -40,6 +40,12 @@
 - [Jakub – baza danych](Jakub.md)
 - [Stanley – interfejs graficzny](Stanley.md)
 
+## Docelowe branche
+
+- feature/game Kacper – Mechanika
+- feature/database Jakub – Baza danych
+- feature/ui Stanley – Grafika
+
 ## Uwagi
 
 Lista zadań może być aktualizowana w trakcie realizacji projektu. Dodatkowe funkcjonalności zostaną wprowadzone w zależności od dostępnego czasu.
