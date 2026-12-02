@@ -1,31 +1,30 @@
-Jakub – Programista funkcjonalności ⚽
+# Jakub – baza danych
 
-Rola: Implementacja mechanik gry i logiki rozgrywki.
+## Zakres obowiązków
 
-Etap 1 – Clicker
-Implementacja systemu klikania piłki.
-Naliczanie trawki za kliknięcia.
-System mnożników kliknięć.
-System krytycznych kliknięć.
-Automatyczne generowanie trawki.
-Etap 2 – Piłkarze
-Implementacja klasy Footballer.
-Przygotowanie systemu rzadkości zawodników.
-Statystyki i bonusy piłkarzy.
-System kolekcjonowania zawodników.
-Obsługa duplikatów.
-Etap 3 – Paczki
-Implementacja klasy Pack.
-System kupowania paczek.
-Losowanie zawodników.
-Ustalenie prawdopodobieństwa dropu.
-System szczęścia (np. Neymar – x2 luck).
-Przygotowanie różnych rodzajów paczek.
-Etap 4 – Dodatkowe mechaniki
-System COMBO (MSN, BBC, GOAT Duo).
-Specjalne umiejętności zawodników.
-System ulepszeń.
-System osiągnięć.
-Testowanie wszystkich mechanik.
+Odpowiedzialność za przygotowanie bazy danych, przechowywanie informacji o kartach piłkarzy oraz zapisywanie postępu rozgrywki.
 
-Główna odpowiedzialność: wszystkie obliczenia, zasady gry, losowania i mechaniki, z których korzysta interfejs Stanleya.
+## Zadania do wykonania
+
+- Konfiguracja bazy danych SQLite.
+- Zaprojektowanie struktury bazy danych.
+- Przygotowanie tabel przechowujących informacje o graczu, kartach oraz kolekcji.
+- Przygotowanie danych dotyczących piłkarzy, klubów i rzadkości kart.
+- Implementacja zapisywania ilości posiadanej trawy.
+- Implementacja zapisywania zdobytych kart.
+- Implementacja wczytywania postępu po uruchomieniu gry.
+- Aktualizowanie danych podczas rozgrywki.
+- Implementacja resetowania zapisanego postępu.
+- Integracja bazy danych z mechaniką gry.
+- Testowanie działania bazy danych oraz poprawianie błędów.
+
+## Planowane pliki
+
+- `src/Database.cpp`
+- `include/Database.h`
+- `database/schema.sql`
+- `database/seed.sql`
+
+## Branch
+
+`feature/database`
