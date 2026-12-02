@@ -1,31 +1,57 @@
-# football-manager
+# Football Clicker ⚽
 
-## Wymagania dotyczące projektu:
-Program powinien być napisany w technice obiektowej, ze wskazaniem następujących elementów:
-dziedziczenie
-polimorfizm
-klasy abstrakcyjne
-klasy wewnętrzne
-Aplikacja ma być napisana w języku C++,
-Prezentacja danych w konsoli (najlepiej skorzystać z odpowiedniej biblioteki ułatwiającej prezentację danych w konsoli) lub z wykorzystaniem biblioteki graficznej (np. wxWidgets, Qt),
-Aplikacja ma odczytywać dane z plików tekstowych (pliki reprezentują bazę danych dla aplikacji),
-Aplikacja ma zapisywać dane do pliku,
-Zapis wyników działania programu do pliku tekstowego w formie „raportu”.
-Projekt należy wykonać w zespole 3 os.
-Sprawozdanie dołączone do projektu powinno zawierać:
-Temat pracy,
-Nazwiska autorów,
-Wstęp teoretyczny,
-Opis implementacji z fragmentami kodu źródłowego,
-Przykłady działania ze zrzutami ekranu,
-Wnioski.
-## Terminy oddania projektu:
-Najpóźniej ostatnie zajęcia projektowe (włącznie) - I termin
-W sesji - II termin (Obniżenie oceny o 1 stopień, maks. 4.0)
-W sesji poprawkowej - III termin (Obniżenie oceny o 2 stopnie, maks. 3.0)
- 
-## Przykładowe tematy:
-Biblioteka – pełna funkcjonalność (wypożyczenia, zwroty, dodawanie nowych pozycji)
-Wypożyczalnia (np. sprzętu budowlanego) – pełna funkcjonalność związana z pracą wypożyczalni,
-Bank – pełna funkcjonalność (wpłaty, wypłaty, przelewy, itp.)
-Itp.
+## Opis projektu
+
+Football Clicker to gra komputerowa tworzona w języku C++, polegająca na klikaniu piłki, zdobywaniu wirtualnej waluty w postaci trawy oraz kolekcjonowaniu kart piłkarzy.
+
+Gracz wykorzystuje zdobytą trawę do kupowania paczek zawierających losowe karty. Celem gry jest zebranie wszystkich dostępnych kart i ukończenie kolekcji.
+
+## Główne funkcjonalności
+
+- Zdobywanie trawy poprzez klikanie piłki.
+- System kupowania paczek.
+- Losowanie kart piłkarzy.
+- Różne poziomy rzadkości kart.
+- Zarządzanie kolekcją.
+- Obsługa duplikatów kart.
+- Graficzny interfejs użytkownika.
+- Zapisywanie i wczytywanie postępu gry.
+- Zakończenie gry po skompletowaniu kolekcji.
+
+## Technologie
+
+- C++ – język programowania.
+- SFML 3 – proponowana biblioteka graficzna.
+- SQLite – proponowana baza danych.
+- CMake – konfiguracja i budowanie projektu.
+- CLion – środowisko programistyczne.
+- Git i GitHub – kontrola wersji oraz współpraca zespołowa.
+
+## Podział obowiązków
+
+| Członek zespołu | Odpowiedzialność |
+|---|---|
+| Jakub | Baza danych i zapis postępu |
+| Kacper | Mechanika i logika gry |
+| Stanley | Interfejs graficzny |
+
+## Struktura projektu
+
+- `src/` – pliki źródłowe C++.
+- `include/` – pliki nagłówkowe.
+- `assets/` – zasoby graficzne i czcionki.
+- `database/` – pliki związane z bazą danych.
+- `docs/` – dokumentacja i podział obowiązków.
+- `tests/` – testy projektu.
+
+## Zasady współpracy
+
+- Każdy członek zespołu pracuje na swojej gałęzi.
+- Commity powinny opisywać konkretne wykonane zmiany.
+- Przed połączeniem zmian należy sprawdzić poprawność działania kodu.
+- Gałąź main powinna zawierać działającą wersję projektu.
+- Zadania i postępy są dokumentowane w folderze docs.
+
+## Status projektu
+
+Projekt w trakcie tworzenia.
