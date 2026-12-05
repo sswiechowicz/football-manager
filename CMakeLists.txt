@@ -22,3 +22,7 @@ add_test(NAME grass_counter COMMAND game_test)
 add_executable(card_test tests/CardTest.cpp)
 target_link_libraries(card_test PRIVATE game_logic)
 add_test(NAME card_data COMMAND card_test)
+
+add_executable(game_flow_test tests/GameFlowTest.cpp)
+target_link_libraries(game_flow_test PRIVATE game_logic)
+add_test(NAME game_flow COMMAND game_flow_test)
