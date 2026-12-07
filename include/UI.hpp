@@ -1,22 +1,48 @@
-#pragma once // Zapobiega wielokrotnemu dołączaniu tego pliku.
+#pragma once
 
-#include <SFML/Graphics.hpp> // Udostępnia kształty, okno i zdarzenia SFML.
+#include <SFML/Graphics.hpp>
+#include <optional>
+#include <string>
 
-class UI { // Definiujemy klasę odpowiedzialną za interfejs.
-public: // Od tego miejsca funkcje są dostępne dla innych klas.
+enum class ClickTarget {
+    None,
+    Ball,
+    ShopButton
+};
 
-    UI(); // Konstruktor – przygotowuje wygląd interfejsu.
+class UI {
+public:
+    UI();
 
-    void draw(sf::RenderWindow& window); // Rysuje elementy UI w oknie gry.
+    void layout(sf::Vector2u windowSize);
+    void setGrassCount(int count);
 
-    bool handleEvent(
-        const sf::Event& event, // Zdarzenie, np. kliknięcie myszką.
-        const sf::RenderWindow& window // Okno potrzebne do przeliczenia pozycji myszy.
-    ); // Zwraca true, jeśli kliknięto element interfejsu.
+    void draw(sf::RenderWindow& window) const;
+    ClickTarget handleEvent(const sf::Event& event, const sf::RenderWindow& window) const;
 
-private: // Od tego miejsca elementy są dostępne tylko wewnątrz klasy.
+private:
+    static void fitSpriteToBox(sf::Sprite& sprite, sf::FloatRect box, bool keepAspect = true);
+    void updateGrassTextPosition();
 
-    sf::CircleShape ball; // Okrąg reprezentujący piłkę.
+    sf::Texture ballTexture;
+    sf::Texture grassTexture;
+    sf::Texture shopTexture;
+    sf::Font font;
 
-    sf::RectangleShape clickButton; // Prostokąt reprezentujący przycisk.
+    std::optional<sf::Sprite> ballSprite;
+    std::optional<sf::Sprite> grassSprite;
+    std::optional<sf::Sprite> shopSprite;
+    std::optional<sf::Text> grassText;
+
+    bool hasBallTexture = false;
+    bool hasGrassTexture = false;
+    bool hasShopTexture = false;
+    bool hasFont = false;
+
+    float lastIconRightX = 0.f;
+    float lastIconCenterY = 0.f;
+    unsigned int lastCharSize = 48u;
+
+    std::optional<sf::CircleShape> fallbackBall;
+    std::optional<sf::RectangleShape> fallbackShopButton;
 };

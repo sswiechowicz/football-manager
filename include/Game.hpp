@@ -1,27 +1,27 @@
-#pragma once // Zapobiega wielokrotnemu dołączaniu pliku.
+#pragma once
 
-#include <SFML/Graphics.hpp> // Udostępnia klasę RenderWindow.
+#include <SFML/Graphics.hpp>
+#include <optional>
+#include "UI.hpp"
 
-#include "UI.hpp" // Dołącza nasz interfejs.
+class Game {
+public:
+    Game();
+    void run();
 
-class Game { // Definicja głównej klasy gry.
-public: // Publiczne funkcje klasy.
+private:
+    void processEvents();
+    void update();
+    void render();
+    void updateBackgroundScale();
 
-    Game(); // Konstruktor przygotowujący grę.
+    sf::RenderWindow window;
+    UI ui;
 
-    void run(); // Uruchamia główną pętlę gry.
+    sf::Texture backgroundTexture;
+    std::optional<sf::Sprite> backgroundSprite;
+    bool hasBackground = false;
 
-private: // Prywatne elementy klasy.
-
-    void processEvents(); // Obsługuje zdarzenia użytkownika.
-
-    void update(); // Aktualizuje stan gry.
-
-    void render(); // Rysuje aktualny obraz gry.
-
-    sf::RenderWindow window; // Okno naszej gry.
-
-    UI ui; // Obiekt odpowiedzialny za interfejs.
-
-    int grass = 0; // Liczba zdobytych punktów Grass.
+    int grass = 0;
+    int lastRenderedGrass = -1;
 };

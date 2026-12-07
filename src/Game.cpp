@@ -1,69 +1,99 @@
-#include "Game.hpp" // Dołącza deklarację klasy Game.
+#include "Game.hpp"
 
-#include <string> // Udostępnia std::to_string.
+#include <optional>
+#include <cstdio>
+#include <string>
 
-// Konstruktor klasy Game.
-Game::Game()
-    : window(sf::VideoMode({800u, 600u}), "Football Clicker") {
-
-    // Ustawia maksymalną liczbę klatek na sekundę.
+Game::Game() {
+    const auto desktop = sf::VideoMode::getDesktopMode();
+    window.create(desktop, "Football Clicker", sf::Style::None, sf::State::Fullscreen);
     window.setFramerateLimit(60);
+
+    if (backgroundTexture.loadFromFile("assets/background.png")) {
+        backgroundSprite.emplace(backgroundTexture);
+        backgroundSprite->setColor(sf::Color::White);
+        hasBackground = true;
+        updateBackgroundScale();
+    }
+
+    ui.layout(window.getSize());
+    ui.setGrassCount(grass);
+    update();
 }
 
-// Główna pętla gry.
 void Game::run() {
-
-    // Gra działa tak długo, jak długo okno jest otwarte.
     while (window.isOpen()) {
-
-        // Obsługuje zdarzenia, np. kliknięcia i zamknięcie okna.
         processEvents();
-
-        // Aktualizuje stan gry.
         update();
-
-        // Rysuje wszystko na ekranie.
         render();
     }
 }
 
-// Obsługa zdarzeń użytkownika.
 void Game::processEvents() {
-
-    // Pobiera wszystkie oczekujące zdarzenia.
     while (const std::optional event = window.pollEvent()) {
-
-        // Sprawdza, czy użytkownik zamknął okno.
         if (event->is<sf::Event::Closed>()) {
-            window.close(); // Zamyka okno.
+            window.close();
         }
 
-        // Przekazuje zdarzenie do interfejsu.
-        // Jeśli UI zwróci true, oznacza to kliknięcie jego elementu.
-        if (ui.handleEvent(*event, window)) {
+        if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) {
+            if (keyPressed->scancode == sf::Keyboard::Scancode::Escape) {
+                window.close();
+            }
+        }
 
-            // Dodaje jeden punkt Grass.
-            grass++;
+        if (const auto* resized = event->getIf<sf::Event::Resized>()) {
+            sf::View view(sf::FloatRect(
+                {0.f, 0.f},
+                {static_cast<float>(resized->size.x), static_cast<float>(resized->size.y)}
+            ));
+            window.setView(view);
+            updateBackgroundScale();
+            ui.layout(resized->size);
+        }
+
+        const ClickTarget clicked = ui.handleEvent(*event, window);
+        if (clicked == ClickTarget::Ball) {
+            ++grass;
+            ui.setGrassCount(grass);
+        } else if (clicked == ClickTarget::ShopButton) {
+            std::printf("Shop clicked! Current grass: %d\n", grass);
         }
     }
 }
 
-// Aktualizacja stanu gry.
 void Game::update() {
-
-    // Aktualizuje tytuł okna, żeby pokazać aktualny wynik.
-    window.setTitle("Football Clicker | Grass: " + std::to_string(grass));
+    if (grass != lastRenderedGrass) {
+        window.setTitle("Football Clicker | Grass: " + std::to_string(grass));
+        lastRenderedGrass = grass;
+    }
 }
 
-// Rysowanie gry.
 void Game::render() {
-
-    // Czyści poprzednią klatkę i ustawia zielone tło.
     window.clear(sf::Color(40, 140, 60));
 
-    // Rysuje interfejs.
-    ui.draw(window);
+    if (hasBackground && backgroundSprite.has_value()) {
+        window.draw(*backgroundSprite);
+    }
 
-    // Wyświetla gotową klatkę na ekranie.
+    ui.draw(window);
     window.display();
+}
+
+void Game::updateBackgroundScale() {
+    if (!hasBackground || !backgroundSprite.has_value()) {
+        return;
+    }
+
+    const auto winSize = window.getSize();
+    const auto texSize = backgroundTexture.getSize();
+
+    if (texSize.x == 0 || texSize.y == 0) {
+        return;
+    }
+
+    const float scaleX = static_cast<float>(winSize.x) / static_cast<float>(texSize.x);
+    const float scaleY = static_cast<float>(winSize.y) / static_cast<float>(texSize.y);
+
+    backgroundSprite->setPosition({0.f, 0.f});
+    backgroundSprite->setScale({scaleX, scaleY});
 }
