@@ -1,4 +1,4 @@
-#include "Game.hpp"
+#include "GameApp.hpp"
 
 #include <optional>
 #include <cstdio>
@@ -9,7 +9,7 @@ Game::Game() {
     window.create(desktop, "Football Clicker", sf::Style::None, sf::State::Fullscreen);
     window.setFramerateLimit(60);
 
-    if (backgroundTexture.loadFromFile("assets/background.png")) {
+    if (backgroundTexture.loadFromFile("../assets/background.png")) {
         backgroundSprite.emplace(backgroundTexture);
         backgroundSprite->setColor(sf::Color::White);
         hasBackground = true;

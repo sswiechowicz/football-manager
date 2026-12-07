@@ -15,7 +15,7 @@ FetchContent_MakeAvailable(SFML)
 
 add_executable(FootballClicker
         src/main.cpp
-        src/Game.cpp
+        src/GameApp.cpp
         src/UI.cpp
 )
 

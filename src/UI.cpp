@@ -3,7 +3,7 @@
 #include <algorithm>
 
 UI::UI() {
-    if (ballTexture.loadFromFile("assets/ball.png")) {
+    if (ballTexture.loadFromFile("../assets/ball.png")) {
         ballSprite.emplace(ballTexture);
         ballSprite->setColor(sf::Color::White);
         hasBallTexture = true;
@@ -14,13 +14,13 @@ UI::UI() {
         fallbackBall->setOutlineThickness(3.f);
     }
 
-    if (grassTexture.loadFromFile("assets/grass.png")) {
+    if (grassTexture.loadFromFile("../assets/grass.png")) {
         grassSprite.emplace(grassTexture);
         grassSprite->setColor(sf::Color::White);
         hasGrassTexture = true;
     }
 
-    if (shopTexture.loadFromFile("assets/shop_button.png")) {
+    if (shopTexture.loadFromFile("../assets/shop_button.png")) {
         shopSprite.emplace(shopTexture);
         shopSprite->setColor(sf::Color::White);
         hasShopTexture = true;
@@ -31,7 +31,7 @@ UI::UI() {
         fallbackShopButton->setOutlineThickness(4.f);
     }
 
-    const bool loadedCustomFont = font.openFromFile("assets/font.ttf");
+    const bool loadedCustomFont = font.openFromFile("../assets/font.ttf");
     const bool loadedFallbackFont = !loadedCustomFont &&
         (font.openFromFile("C:/Windows/Fonts/arial.ttf") ||
          font.openFromFile("C:/Windows/Fonts/segoeui.ttf"));
