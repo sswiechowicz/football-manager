@@ -3,6 +3,7 @@
 #include <SFML/Graphics.hpp>
 #include <optional>
 #include "UI.hpp"
+#include "Game.h"
 
 class GameApp {
 public:
@@ -22,6 +23,6 @@ private:
     std::optional<sf::Sprite> backgroundSprite;
     bool hasBackground = false;
 
-    int grass = 0;
+    Game game;
     int lastRenderedGrass = -1;
 };

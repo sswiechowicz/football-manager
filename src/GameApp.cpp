@@ -17,7 +17,7 @@ GameApp::GameApp() {
     }
 
     ui.layout(window.getSize());
-    ui.setGrassCount(grass);
+    ui.setGrassCount(game.getGrass());
     update();
 }
 
@@ -53,18 +53,18 @@ void GameApp::processEvents() {
 
         const ClickTarget clicked = ui.handleEvent(*event, window);
         if (clicked == ClickTarget::Ball) {
-            ++grass;
-            ui.setGrassCount(grass);
+            game.clickBall();
+            ui.setGrassCount(game.getGrass());
         } else if (clicked == ClickTarget::ShopButton) {
-            std::printf("Shop clicked! Current grass: %d\n", grass);
+            std::printf("Shop clicked! Current grass: %d\n", game.getGrass());
         }
     }
 }
 
 void GameApp::update() {
-    if (grass != lastRenderedGrass) {
-        window.setTitle("Football Clicker | Grass: " + std::to_string(grass));
-        lastRenderedGrass = grass;
+    if (game.getGrass() != lastRenderedGrass) {
+        window.setTitle("Football Clicker | Grass: " + std::to_string(game.getGrass()));
+        lastRenderedGrass = game.getGrass();
     }
 }
 
