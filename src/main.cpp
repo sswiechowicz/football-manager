@@ -1,7 +1,7 @@
-#include <iostream>
+#include "GameApp.hpp"
 
-int main()
-{
-    std::cout << "Football Clicker\n";
+int main() {
+    GameApp game;
+    game.run();
     return 0;
 }
