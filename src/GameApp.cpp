@@ -4,7 +4,7 @@
 #include <cstdio>
 #include <string>
 
-Game::Game() {
+GameApp::GameApp() {
     const auto desktop = sf::VideoMode::getDesktopMode();
     window.create(desktop, "Football Clicker", sf::Style::None, sf::State::Fullscreen);
     window.setFramerateLimit(60);
@@ -21,7 +21,7 @@ Game::Game() {
     update();
 }
 
-void Game::run() {
+void GameApp::run() {
     while (window.isOpen()) {
         processEvents();
         update();
@@ -29,7 +29,7 @@ void Game::run() {
     }
 }
 
-void Game::processEvents() {
+void GameApp::processEvents() {
     while (const std::optional event = window.pollEvent()) {
         if (event->is<sf::Event::Closed>()) {
             window.close();
@@ -61,14 +61,14 @@ void Game::processEvents() {
     }
 }
 
-void Game::update() {
+void GameApp::update() {
     if (grass != lastRenderedGrass) {
         window.setTitle("Football Clicker | Grass: " + std::to_string(grass));
         lastRenderedGrass = grass;
     }
 }
 
-void Game::render() {
+void GameApp::render() {
     window.clear(sf::Color(40, 140, 60));
 
     if (hasBackground && backgroundSprite.has_value()) {
@@ -79,7 +79,7 @@ void Game::render() {
     window.display();
 }
 
-void Game::updateBackgroundScale() {
+void GameApp::updateBackgroundScale() {
     if (!hasBackground || !backgroundSprite.has_value()) {
         return;
     }

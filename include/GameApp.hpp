@@ -4,9 +4,9 @@
 #include <optional>
 #include "UI.hpp"
 
-class Game {
+class GameApp {
 public:
-    Game();
+    GameApp();
     void run();
 
 private:

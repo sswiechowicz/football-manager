@@ -1,7 +1,7 @@
 #include "GameApp.hpp"
 
 int main() {
-    Game game;
+    GameApp game;
     game.run();
     return 0;
 }
